@@ -1,0 +1,5 @@
+name: Todo To Issue
+description: "Create Issues from TODOs left in the codebase"
+runs:
+  using: 'docker'
+  image: "Dockerfile"

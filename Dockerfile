@@ -10,6 +10,6 @@ RUN cargo install --path .
 
 FROM scratch
 
-COPY --link --from=builder /usr/src/todo-action /usr/local/bin/todo-action
+COPY --link --from=builder /usr/local/cargo/bin/todo-action /usr/local/bin/todo-action
 
 ENTRYPOINT [ "/usr/local/bin/todo-action" ]
