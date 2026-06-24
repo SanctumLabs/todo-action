@@ -41,5 +41,9 @@ fn process_file(file_path: impl AsRef<Path>) -> anyhow::Result<usize> {
 }
 
 fn process_line(line: &str) -> usize {
-    0
+    if line.contains("TODO") {
+        1
+    } else {
+        0
+    }
 }
