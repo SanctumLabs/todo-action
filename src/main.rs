@@ -1,5 +1,6 @@
-use std::fs::read_dir;
+use std::fs::{read_dir, File};
 use std::{env};
+use std::io::{BufRead, BufReader};
 use std::path::Path;
 
 
@@ -29,5 +30,16 @@ fn process_dir(dir_path: impl AsRef<Path>) ->anyhow::Result<usize> {
 }
 
 fn process_file(file_path: impl AsRef<Path>) -> anyhow::Result<usize> {
-    Ok(0)
+    let file = File::open(file_path)?;
+    let buffered_reader = BufReader::new(file);
+    let mut count = 0;
+    for line in buffered_reader.lines().filter_map(Result::ok) {
+        count += process_line(&line);
+    }
+
+    Ok(count)
+}
+
+fn process_line(line: &str) -> usize {
+    0
 }
