@@ -1,7 +1,10 @@
 mod utils;
 
 use std::{env};
+use std::fs::File;
 use std::path::PathBuf;
+use todo_action::utils::summary_util::write_summary;
+use todo_action::utils::dir_processor::process_dir;
 
 fn main() -> anyhow::Result<()> {
     let workspace = env::var("GITHUB_WORKSPACE")?;
@@ -18,7 +21,18 @@ fn main() -> anyhow::Result<()> {
             },
         }
     }
-    let count = utils::dir_processor::process_dir(workspace, PathBuf::new())?;
+    let count = process_dir(workspace, dir)?;
     print!("::notice title=TODO::Count: {count}");
+
+    if summary {
+        let step_summary = env::var("GITHUB_STEP_SUMMARY")?;
+        let file = File::options()
+            .create(true)
+            .append(true)
+            .open(step_summary)?;
+
+        write_summary(file, count)?;
+    }
+
     Ok(())
 }
