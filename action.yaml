@@ -1,5 +1,16 @@
 name: Todo To Issue
 description: "Create Issues from TODOs left in the codebase"
+inputs:
+  dir:
+    description: "Directory to scan"
+    required: true
+    default: "."
+  summary:
+    description: "Write report to step summary if 'true'"
+    default: "false"
 runs:
   using: 'docker'
   image: "Dockerfile"
+  args:
+    - "--dir=${{ inputs.dir }}"
+    - "--summary=${{ inputs.summary }}"
