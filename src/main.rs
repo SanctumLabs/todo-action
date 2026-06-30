@@ -3,7 +3,7 @@ mod utils;
 use std::{env};
 use std::fs::File;
 use std::path::PathBuf;
-use todo_action::utils::summary_util::write_summary;
+use todo_action::utils::file_writer::{write_summary, write_output};
 use todo_action::utils::dir_processor::process_dir;
 
 fn main() -> anyhow::Result<()> {
@@ -33,6 +33,10 @@ fn main() -> anyhow::Result<()> {
 
         write_summary(file, count)?;
     }
+    
+    let output = env::var("GITHUB_OUTPUT")?;
+    let file = File::create(output)?;
+    write_output(file, count)?;
 
     Ok(())
 }
