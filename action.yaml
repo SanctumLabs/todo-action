@@ -14,3 +14,7 @@ runs:
   args:
     - "--dir=${{ inputs.dir }}"
     - "--summary=${{ inputs.summary }}"
+
+outputs:
+  count:
+    description: "Number of TODOs found"
