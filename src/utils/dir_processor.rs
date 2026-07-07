@@ -1,6 +1,6 @@
-use std::fs::{read_dir};
-use std::path::Path;
 use crate::utils::file_processor::process_file;
+use std::fs::read_dir;
+use std::path::Path;
 
 pub fn process_dir(base: impl AsRef<Path>, dir_path: impl AsRef<Path>) -> anyhow::Result<usize> {
     let base_dir = base.as_ref();

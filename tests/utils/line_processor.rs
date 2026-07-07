@@ -9,7 +9,7 @@ mod line_processor_tests {
 
     #[test]
     fn process_line_with_no_todo() {
-        let actual = process_line("test.rs",0, "fn main() {}");
+        let actual = process_line("test.rs", 0, "fn main() {}");
         assert_eq!(actual, 0);
     }
 }

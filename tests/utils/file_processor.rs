@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod file_processor_tests {
-    use std::fs::{File};
+    use std::fs::File;
     use std::io::{BufWriter, Write as _};
     use std::path::Path;
     use tempfile::tempdir;
@@ -23,7 +23,7 @@ mod file_processor_tests {
    // TODO to do something useful
 }}"#,
         )
-            .expect("failed to create test file");
+        .expect("failed to create test file");
         assert_eq!(process_file(root, "test_file.rs").ok(), Some(2));
     }
 
@@ -36,7 +36,7 @@ mod file_processor_tests {
    // this body is intentionally left empty
 }}"#,
         )
-            .expect("failed to create test file");
-        assert_eq!(process_file(root,"test_file.rs").ok(), Some(0));
+        .expect("failed to create test file");
+        assert_eq!(process_file(root, "test_file.rs").ok(), Some(0));
     }
 }

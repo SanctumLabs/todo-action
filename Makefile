@@ -1,6 +1,6 @@
 .PHONY: act
 act: ## Run Github actions locally to test
-  	act -W .github/workflows/dev.yaml
+	act -W .github/workflows/dev.yaml
 
 .PHONY: action.publish.github
 action.publish.github: ## Publish action to Github Registry

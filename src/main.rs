@@ -1,10 +1,10 @@
 mod utils;
 
-use std::{env};
+use std::env;
 use std::fs::File;
 use std::path::PathBuf;
-use todo_action::utils::file_writer::{write_summary, write_output};
 use todo_action::utils::dir_processor::process_dir;
+use todo_action::utils::file_writer::{write_output, write_summary};
 
 fn main() -> anyhow::Result<()> {
     let workspace = env::var("GITHUB_WORKSPACE")?;
@@ -18,7 +18,7 @@ fn main() -> anyhow::Result<()> {
             Some(("--summary", value)) => summary = value == "true",
             _ => {
                 println!("::debug title=TODO::Invalid argument: {}; ignoring...", arg);
-            },
+            }
         }
     }
     let count = process_dir(workspace, dir)?;
@@ -33,7 +33,7 @@ fn main() -> anyhow::Result<()> {
 
         write_summary(file, count)?;
     }
-    
+
     let output = env::var("GITHUB_OUTPUT")?;
     let file = File::create(output)?;
     write_output(file, count)?;

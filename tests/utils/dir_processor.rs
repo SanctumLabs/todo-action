@@ -4,7 +4,7 @@ mod dir_processor_tests {
     use std::io::{BufWriter, Write as _};
     use std::path::Path;
     use tempfile::tempdir;
-    use todo_action::utils::dir_processor::{process_dir};
+    use todo_action::utils::dir_processor::process_dir;
 
     fn mock_file(path: impl AsRef<Path>, text: &str) -> anyhow::Result<()> {
         let file = File::create(path)?;
@@ -24,7 +24,7 @@ mod dir_processor_tests {
    // TODO to do something useful
 }}"#,
         )
-            .expect("failed to create test file");
+        .expect("failed to create test file");
 
         mock_file(
             root.path().join("test2.rs"),
@@ -32,7 +32,7 @@ mod dir_processor_tests {
    // this body is intentionally left empty
 }}"#,
         )
-            .expect("failed to create test file");
+        .expect("failed to create test file");
 
         let dir1 = root.path().join("dir1");
         create_dir(dir1).expect("failed to create test subdirectory");
