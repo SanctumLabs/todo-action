@@ -1,4 +1,4 @@
-name: Todo To Issue
+name: TodoIssue
 description: "Create Issues from TODOs left in the codebase"
 inputs:
   dir:
