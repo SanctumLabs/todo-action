@@ -32,4 +32,15 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ghcr.io/${{ github.repository }}
+          tags: ghcr.io/${{ toLowerCase(github.repository) }}
+
+  build-and-push-image-to-docker-hub:
+    name: Build and push image
+    uses: SanctumLabs/ci-workflows/.github/workflows/docker_hub.yml@main
+    with:
+      tag: 'latest'
+    secrets:
+      username: ${{ secrets.DOCKERHUB_USERNAME }}
+      password: ${{ secrets.DOCKERHUB_USERNAME }}
+      registry: ${{ secrets.DOCKERHUB_USERNAME }}
+      repository: ${{ secrets.DOCKERHUB_USERNAME }}
