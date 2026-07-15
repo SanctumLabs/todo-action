@@ -28,11 +28,15 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: Prepare lowercase repository name
+        id: prep
+        run: echo "repo=${GITHUB_REPOSITORY,,}" >> $GITHUB_OUTPUT
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ghcr.io/${{ toLowerCase(github.repository) }}
+          tags: ghcr.io/${{ steps.prep.outputs.repo }}
 
   build-and-push-image-to-docker-hub:
     name: Build and push image
@@ -41,6 +45,6 @@ jobs:
       tag: 'latest'
     secrets:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
-      password: ${{ secrets.DOCKERHUB_USERNAME }}
-      registry: ${{ secrets.DOCKERHUB_USERNAME }}
-      repository: ${{ secrets.DOCKERHUB_USERNAME }}
+      password: ${{ secrets.DOCKERHUB_PASSWORD }}
+      registry: ${{ secrets.DOCKERHUB_REGISTRY }}
+      repository: ${{ secrets.DOCKERHUB_REPOSITORY }}
